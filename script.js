@@ -11,9 +11,7 @@ function knightMoves([x,y],[s,t]) {
         let newX = x + move[i][0];
         let newY = y + move[i][1];
         if(newX >= 0 && newX <= 7 && newY >= 0 && newY <=7) {
-            if(visited.has(newX + "," + newY)) {
-        
-            }else {
+            if(visited.has(newX + "," + newY) === false) {
                 queue.push([[newX, newY],[x,y]]);
                 visited.add(newX + ',' + newY);
             }
@@ -32,9 +30,7 @@ function knightMoves([x,y],[s,t]) {
                     found = true;
                     return;
                 }
-                if(visited.has(newX + "," + newY)) {
-                
-                }else {
+                if(visited.has(newX + "," + newY) === false) {
                     queue.push([[newX, newY],explore]);
                     visited.add(newX + ',' + newY);
                 }
