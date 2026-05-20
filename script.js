@@ -29,8 +29,9 @@ function knightMoves([x,y],[s,t]) {
         
         if(explore[0] === s && explore[1] === t) {
                     let path = [];
-                    let current = [newX,newY];
+                    let current = explore;
                     let parentNode;
+                    found = true;
                     
                     while(current[0] !== start[0] || current[1] !== start[1]) {
                         path.push(current);
@@ -40,7 +41,7 @@ function knightMoves([x,y],[s,t]) {
                         current = parentNode[1];
                     }
                     path.push(current);
-
+                    
                     console.log(path.reverse());
                     return;
                     
